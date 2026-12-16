@@ -1,0 +1,151 @@
+/* THE ALMOST ATLAS — atlas-plate chrome around two living paintings */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#f3e9d2;--ink-dim:#c9b992;--paper:#171310;--paper2:#221b14;
+  --gold:#e8b34b;--gold2:#ffd97a;--teal:#39d0c4;--rose:#ff6b81;
+  --line:#4a3a26;--panel:#241c13;
+}
+html,body{height:100%}
+body{
+  background:
+    radial-gradient(1100px 520px at 50% -8%,#3a2c1a 0%,transparent 60%),
+    radial-gradient(800px 500px at 92% 110%,#1d2b2a 0%,transparent 55%),
+    linear-gradient(180deg,#191410,#100d0a 70%);
+  color:var(--ink);
+  font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+  overflow-x:hidden;
+}
+#app{max-width:1360px;margin:0 auto;padding:10px 14px 12px}
+/* ---------- top bar ---------- */
+#topbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  background:linear-gradient(180deg,rgba(58,44,26,.55),rgba(30,23,15,.55));
+  border:1px solid var(--line);border-radius:14px;padding:8px 16px;
+  box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,217,122,.18)}
+#brand{display:flex;align-items:center;gap:12px;min-width:250px}
+#brandMark{font-size:40px;color:var(--gold);text-shadow:0 0 18px rgba(232,179,75,.55);line-height:1}
+#brand h1{font-size:25px;letter-spacing:3.5px;font-weight:700;color:var(--gold2);
+  text-shadow:0 2px 0 rgba(0,0,0,.6)}
+#plateLine{font-size:13.5px;font-style:italic;color:var(--ink-dim);letter-spacing:.4px;margin-top:1px}
+#counterBox{display:flex;align-items:center;gap:10px;margin-left:auto;
+  background:rgba(0,0,0,.35);border:1px solid var(--gold);border-radius:12px;padding:5px 14px 5px 12px;
+  box-shadow:inset 0 0 18px rgba(232,179,75,.12)}
+#remainNum{font-size:42px;font-weight:700;color:var(--gold2);line-height:1;min-width:52px;text-align:center;
+  font-variant-numeric:tabular-nums;text-shadow:0 0 16px rgba(232,179,75,.5)}
+#remainLab{font-size:10.5px;letter-spacing:2px;color:var(--ink-dim);line-height:1.5}
+#pips{display:grid;grid-template-columns:repeat(5,11px);gap:4px;margin-left:4px}
+#pips i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--gold);display:block}
+#pips i.on{background:var(--teal);border-color:var(--teal);box-shadow:0 0 8px rgba(57,208,196,.8)}
+#statsBox{display:flex;gap:16px}
+.stat{display:flex;flex-direction:column;align-items:flex-start}
+.statLab{font-size:9.5px;letter-spacing:2.2px;color:var(--ink-dim)}
+.stat span:last-child{font-size:19px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+#comboVal.hot{color:var(--rose);text-shadow:0 0 12px rgba(255,107,129,.7)}
+#timeVal.low{color:var(--rose)}
+#topBtns{display:flex;gap:7px;flex-wrap:wrap}
+button{font-family:inherit;cursor:pointer;color:var(--ink);
+  background:linear-gradient(180deg,#3a2d1c,#2a2013);border:1px solid var(--line);
+  border-radius:9px;padding:7px 12px;font-size:13.5px;letter-spacing:.3px;
+  transition:transform .08s,border-color .15s,box-shadow .15s}
+button:hover{border-color:var(--gold);box-shadow:0 0 12px rgba(232,179,75,.25)}
+button:active{transform:translateY(1px)}
+button small{color:var(--ink-dim);font-size:10px;margin-left:2px}
+button:disabled{opacity:.45;cursor:default;box-shadow:none}
+/* ---------- ghost race ---------- */
+#ghostBar{display:flex;align-items:center;gap:12px;margin-top:9px;padding:6px 14px;
+  border:1px dashed #5a4a6a;border-radius:11px;background:rgba(38,28,52,.45);font-size:12px;letter-spacing:1.6px}
+#ghostBar[hidden]{display:none}
+.ghostLab{color:#cdbcf5}
+#ghostTrack{flex:1;height:12px;border-radius:7px;background:rgba(0,0,0,.5);position:relative;overflow:hidden}
+#ghostFill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#7a5fd0,#cdbcf5);transition:width .6s}
+#youFill{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--teal);transition:width .4s}
+#ghostCount{color:#cdbcf5;font-variant-numeric:tabular-nums}
+/* ---------- stage ---------- */
+#stage{display:flex;gap:8px;justify-content:center;align-items:stretch;margin-top:11px}
+.panelWrap{flex:1 1 0;max-width:648px}
+.panelWrap figcaption{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 5px}
+.panelTag{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:700}
+.panelTag.alt{color:var(--teal)}
+.panelHint{font-size:12px;font-style:italic;color:var(--ink-dim)}
+.canvasBox{position:relative;border-radius:12px;padding:6px;
+  background:linear-gradient(160deg,#4a3820,#2a2013 55%,#3d2e19);
+  border:1px solid #6a532f;box-shadow:0 16px 42px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,217,122,.35)}
+.canvasBox canvas{display:block;width:100%;height:auto;border-radius:7px;cursor:crosshair;background:#000}
+.canvasBox canvas:focus{outline:2px solid var(--teal);outline-offset:2px}
+#spine{display:flex;flex-direction:column;justify-content:space-around;align-items:center;
+  color:var(--gold);font-size:15px;text-shadow:0 0 10px rgba(232,179,75,.6);padding:26px 0}
+/* ---------- ticker ---------- */
+#ticker{display:flex;align-items:center;gap:12px;margin-top:11px;
+  background:linear-gradient(180deg,rgba(46,36,22,.6),rgba(26,20,13,.6));
+  border:1px solid var(--line);border-radius:12px;padding:9px 16px;min-height:52px}
+#tickerIcon{font-size:20px;color:var(--gold)}
+#tickerText{flex:1;font-size:15.5px;line-height:1.45;color:var(--ink)}
+#tickerText b{color:var(--gold2)}
+#tickerText .foundName{color:var(--teal);font-weight:700}
+#tickerRight{display:flex;align-items:center;gap:10px}
+#lensLab{font-size:13.5px;color:var(--ink-dim);cursor:pointer;white-space:nowrap}
+#lensLab input{accent-color:var(--teal);width:16px;height:16px;vertical-align:-3px}
+/* ---------- overlay sheets ---------- */
+#overlay{position:fixed;inset:0;background:rgba(8,6,4,.72);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;z-index:40;padding:18px}
+#overlay[hidden]{display:none}
+#sheet{position:relative;width:min(880px,96vw);max-height:92vh;overflow:auto;border-radius:18px;
+  background:
+    radial-gradient(700px 300px at 50% -10%,rgba(232,179,75,.16),transparent 60%),
+    linear-gradient(180deg,#2b2115,#1c150e);
+  border:1px solid #6a532f;box-shadow:0 30px 80px rgba(0,0,0,.75);
+  padding:30px 38px 34px}
+#sheetClose{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;font-size:15px;padding:0}
+.sheetKicker{font-size:11px;letter-spacing:4px;color:var(--teal);text-align:center}
+.sheetTitle{font-size:38px;letter-spacing:4px;text-align:center;color:var(--gold2);margin:6px 0 4px;
+  text-shadow:0 3px 0 rgba(0,0,0,.55)}
+.sheetSub{text-align:center;font-style:italic;color:var(--ink-dim);font-size:15.5px;margin-bottom:20px;line-height:1.55}
+.modeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:14px 0 6px}
+.modeCard{text-align:left;padding:14px 15px;border-radius:13px;height:100%}
+.modeCard .mName{font-size:16.5px;font-weight:700;letter-spacing:1.2px;color:var(--gold2);display:block}
+.modeCard .mDesc{font-size:13px;color:var(--ink-dim);line-height:1.5;display:block;margin-top:5px;font-style:italic}
+.modeCard .mBest{font-size:11.5px;color:var(--teal);display:block;margin-top:7px;letter-spacing:.6px}
+.plateGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:12px 0}
+.plateCard{padding:13px 12px;border-radius:13px;text-align:left;height:100%}
+.plateCard .pNum{font-size:10.5px;letter-spacing:2.5px;color:var(--teal);display:block}
+.plateCard .pName{font-size:16px;font-weight:700;color:var(--ink);display:block;margin:3px 0 4px;line-height:1.25}
+.plateCard .pStars{color:var(--gold);font-size:15px;letter-spacing:2px}
+.plateCard .pStars .off{color:#5a4a30}
+.plateCard.locked{opacity:.5}
+.plateCard.current{border-color:var(--teal);box-shadow:0 0 16px rgba(57,208,196,.3)}
+.journalGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;margin-top:10px}
+.jPlate{font-size:12px;letter-spacing:2.4px;color:var(--gold);margin:14px 0 4px;grid-column:1/-1}
+.jItem{font-size:13.5px;color:var(--ink-dim);padding:3px 0;border-bottom:1px dotted #43351f}
+.jItem.found{color:var(--ink)}
+.jItem.found::before{content:"◎ ";color:var(--teal)}
+.jItem:not(.found)::before{content:"○ ";color:#6a5836}
+.bigBtn{display:block;margin:18px auto 4px;font-size:17px;padding:12px 34px;border-radius:12px;
+  background:linear-gradient(180deg,#8a6420,#6a4c14);border-color:var(--gold);color:#fff3d6;letter-spacing:1px}
+.bigBtn:hover{box-shadow:0 0 22px rgba(232,179,75,.45)}
+.rowBtns{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.scoreTable{margin:14px auto;border-collapse:collapse;font-size:15.5px}
+.scoreTable td{padding:5px 22px;color:var(--ink-dim)}
+.scoreTable td:last-child{text-align:right;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.scoreTable tr.total td{border-top:1px solid var(--gold);color:var(--gold2);font-size:19px;padding-top:9px}
+.starsBig{text-align:center;font-size:46px;color:var(--gold);letter-spacing:12px;text-shadow:0 0 24px rgba(232,179,75,.55)}
+.starsBig .off{color:#4a3a20;text-shadow:none}
+.helpCols{display:grid;grid-template-columns:1fr 1fr;gap:8px 34px;font-size:14.5px;line-height:1.65;color:var(--ink-dim)}
+.helpCols b{color:var(--ink)}
+kbd{background:#0f0c08;border:1px solid var(--line);border-bottom-width:2.5px;border-radius:5px;
+  padding:0 7px;font-family:inherit;font-size:13px;color:var(--gold2)}
+.achGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.ach{border:1px solid var(--line);border-radius:11px;padding:10px 13px;font-size:13.5px;color:var(--ink-dim)}
+.ach b{color:var(--ink);display:block;font-size:14.5px}
+.ach.got{border-color:var(--gold);background:rgba(232,179,75,.08)}
+.ach.got b{color:var(--gold2)}
+#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:50;
+  background:linear-gradient(180deg,#3d2f18,#2a2013);border:1px solid var(--gold);border-radius:12px;
+  padding:11px 22px;font-size:15px;color:var(--gold2);box-shadow:0 16px 44px rgba(0,0,0,.65);
+  pointer-events:none;text-align:center}
+#toast[hidden]{display:none}
+@media (max-width:900px){
+  #stage{flex-direction:column;align-items:center}
+  #spine{flex-direction:row;padding:2px 0}
+  .modeGrid{grid-template-columns:1fr 1fr}
+  .plateGrid{grid-template-columns:1fr 1fr}
+  #brand h1{font-size:19px}
+}
