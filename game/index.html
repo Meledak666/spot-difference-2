@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE ALMOST ATLAS — Spot the Difference</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brandMark" aria-hidden="true">◐</div>
+      <div>
+        <h1>THE ALMOST ATLAS</h1>
+        <p id="plateLine">Plate I · Aurora Observatory</p>
+      </div>
+    </div>
+    <div id="counterBox" aria-live="polite">
+      <div id="remainNum">10</div>
+      <div id="remainLab">DIFFERENCES<br>REMAIN</div>
+      <div id="pips" aria-hidden="true"></div>
+    </div>
+    <div id="statsBox">
+      <div class="stat"><span class="statLab">SCORE</span><span id="scoreVal">0</span></div>
+      <div class="stat"><span class="statLab">COMBO</span><span id="comboVal">×1</span></div>
+      <div class="stat"><span class="statLab">TIME</span><span id="timeVal">0:00</span></div>
+      <div class="stat"><span class="statLab">MODE</span><span id="modeVal">EXPEDITION</span></div>
+    </div>
+    <nav id="topBtns">
+      <button id="btnHint" type="button">◎ Hint <small>H</small></button>
+      <button id="btnMap" type="button">▦ Atlas <small>M</small></button>
+      <button id="btnJournal" type="button">✎ Journal <small>J</small></button>
+      <button id="btnHelp" type="button">? Help</button>
+      <button id="btnPause" type="button">❚❚ Pause <small>P</small></button>
+    </nav>
+  </header>
+
+  <div id="ghostBar" hidden>
+    <span class="ghostLab">GHOST CARTOGRAPHER</span>
+    <div id="ghostTrack"><div id="ghostFill"></div><div id="youFill"></div></div>
+    <span id="ghostCount">0 / 10</span>
+  </div>
+
+  <main id="stage">
+    <figure class="panelWrap">
+      <figcaption><span class="panelTag">ORIGINAL PLATE</span><span class="panelHint">click a difference</span></figcaption>
+      <div class="canvasBox" id="boxL">
+        <canvas id="cvL" width="640" height="480" tabindex="0" aria-label="Original picture. Use arrow keys to move the reticle, Enter to mark a difference."></canvas>
+      </div>
+    </figure>
+    <div id="spine" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>
+    <figure class="panelWrap">
+      <figcaption><span class="panelTag alt">CARTOGRAPHER'S COPY</span><span class="panelHint">ten quiet errors hide here</span></figcaption>
+      <div class="canvasBox" id="boxR">
+        <canvas id="cvR" width="640" height="480" tabindex="0" aria-label="Altered copy. Use arrow keys to move the reticle, Enter to mark a difference."></canvas>
+      </div>
+    </figure>
+  </main>
+
+  <footer id="ticker">
+    <div id="tickerIcon">✎</div>
+    <div id="tickerText">Two plates, ten quiet errors. Click either picture where they disagree — or press <b>H</b> for a hint, <b>M</b> for the atlas.</div>
+    <div id="tickerRight">
+      <label id="lensLab"><input type="checkbox" id="chkLens" checked> Echo Lens</label>
+      <button id="btnSound" type="button">♪ Sound on</button>
+      <button id="btnRestart" type="button">↺ Restart plate</button>
+    </div>
+  </footer>
+</div>
+
+<div id="overlay" hidden>
+  <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button id="sheetClose" type="button" aria-label="Close">✕</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
